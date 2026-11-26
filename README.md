@@ -206,9 +206,9 @@ where `error` is `HttpStatus.getReasonPhrase()`.
 ## Database
 
 Database: **`cbs_db`** (`${DB_URL:jdbc:postgresql://localhost:5433/cbs_db}`).
-User `${DB_USERNAME:banking_admin}`, password `${DB_PASSWORD:REDACTED}`.
+User `${DB_USERNAME}`, password `${DB_PASSWORD}` — both are mandatory and have no built-in default. Supply them through the root `.env` (see `.env.example`) or the environment.
 `spring.jpa.hibernate.ddl-auto: update`, `spring.jpa.open-in-view: false`.
-Hibernate creates the schema; there is **no** hand-written DDL for `cbs_db` in `postgres/init/`.
+Hibernate creates the schema; there is **no** hand-written DDL for `cbs_db` in `postgres-init/`.
 
 ### `ledger_accounts` — entity `com.banking.cbs.entity.LedgerAccount`
 
@@ -435,7 +435,7 @@ Other (non-`app.*`) settings:
 | `management.endpoints.web.exposure.include` | `health,info,prometheus` | actuator endpoints |
 | `spring.datasource.url` | `${DB_URL:jdbc:postgresql://localhost:5433/cbs_db}` | |
 | `spring.datasource.username` | `${DB_USERNAME:banking_admin}` | |
-| `spring.datasource.password` | `${DB_PASSWORD:REDACTED}` | |
+| `spring.datasource.password` | `${DB_PASSWORD}` | |
 | `spring.jpa.hibernate.ddl-auto` | `update` | |
 | `spring.jpa.open-in-view` | `false` | |
 | `spring.kafka.bootstrap-servers` | `${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}` | |
@@ -459,7 +459,7 @@ Other (non-`app.*`) settings:
 |---|---|---|
 | `DB_URL` | `jdbc:postgresql://localhost:5433/cbs_db` | JDBC URL of the ledger database |
 | `DB_USERNAME` | `banking_admin` | database user |
-| `DB_PASSWORD` | `REDACTED` | database password |
+| `DB_PASSWORD` | *(no default — mandatory)* | database password |
 | `KAFKA_BOOTSTRAP_SERVERS` | `localhost:9092` | Kafka broker list |
 | `EUREKA_URL` | `http://localhost:8761/eureka` | Eureka registry URL |
 
@@ -669,7 +669,7 @@ Prerequisites:
 
 - Java 17, Maven 3.9+ (the repo also ships `./mvnw`).
 - PostgreSQL on `localhost:5433` with the database `cbs_db` (created by
-  `postgres/init/01-create-databases.sql`; there is no CBS-specific init script).
+  `postgres-init/01-create-databases.sql`; there is no CBS-specific init script).
 - Kafka on `localhost:9092`. The topics must exist — the `event-bus-service` (port 8090) creates them.
 - Eureka on `localhost:8761`.
 
@@ -697,7 +697,7 @@ Environment:
 ```bash
 export DB_URL='jdbc:postgresql://localhost:5433/cbs_db'
 export DB_USERNAME='banking_admin'
-export DB_PASSWORD='REDACTED'
+export DB_PASSWORD='<your postgres password>'
 export KAFKA_BOOTSTRAP_SERVERS='localhost:9092'
 export EUREKA_URL='http://localhost:8761/eureka'
 ```
@@ -765,7 +765,7 @@ curl -s -X POST http://localhost:8084/internal/cbs/deposits \
 | `app.messaging.relay-interval-ms` | `1000` | outbox relay poll interval |
 | `spring.datasource.url` | `${DB_URL:jdbc:postgresql://localhost:5433/cbs_db}` | database URL |
 | `spring.datasource.username` | `${DB_USERNAME:banking_admin}` | database user |
-| `spring.datasource.password` | `${DB_PASSWORD:REDACTED}` | database password |
+| `spring.datasource.password` | `${DB_PASSWORD}` | database password |
 | `spring.jpa.hibernate.ddl-auto` | `update` | schema is created/updated by Hibernate |
 | `spring.kafka.bootstrap-servers` | `${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}` | broker list |
 | `spring.kafka.consumer.group-id` | `core-banking-service` | consumer group |
